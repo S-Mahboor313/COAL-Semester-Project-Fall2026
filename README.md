@@ -80,16 +80,31 @@ Normalization lowercases text, collapses repeated spaces and tabs, and trims bot
 | Injection | `<script>alert("XSS")</script>` | High (10), XSS |
 | File | `samples/photo.jpg` (has an MZ header) | High (8), disguised executable |
 
-## Limitations
+## Sample Files
 
-- Detection is pattern-based, so false positives and missed attacks are possible.
-- Encoded payloads (e.g. URL encoding or Base64) are not decoded.
-- Input is limited to 255 characters.
-- A matching file signature does not prove that a file is safe.
+For File Spoofing Detection, a set of sample files have been provided in the `samples` folder:
 
-## Future work
-
-- Decoding of encoded payloads
-- File hashing to detect modified files
-- Log analysis
-- Saving reports to disk
+| File | Real content | Expected result |
+|---|---|---|
+| good.png / UPPER.PNG | PNG image | Match, LOW (0) |
+| good.jpg | JPEG image | Match, LOW (0) |
+| good.gif | GIF image | Match, LOW (0) |
+| good.bmp | BMP image | Match, LOW (0) |
+| real.pdf | PDF header | Match, LOW (0) |
+| real.docx / real.xlsx | ZIP-based Office  Match, LOW (0)  (no false alarm) |
+| archive.zip | ZIP | Match, LOW (0) |
+| archive.gz | GZIP | Match, LOW (0) |
+| archive.7z | 7-Zip header | Match, LOW (0) |
+| archive.rar | RAR header | Match, LOW (0) |
+| legacy.doc | OLE (old Office) | Match, LOW (0) |
+| program.exe | fake MZ header | Match, LOW (0) |
+| photo.jpg | fake MZ header | EXECUTABLE disguised, HIGH (8) |
+| invoice.pdf | fake MZ header | EXECUTABLE disguised, HIGH (8) |
+| elf.png | fake ELF header | EXECUTABLE disguised, HIGH (8) |
+| noext | fake MZ header | No extension, MEDIUM (3) |
+| report.pdf | plain text | Claims PDF, no signature, MEDIUM (3) |
+| png_named.jpg | PNG image | Extension mismatch, LOW (2) |
+| holiday.jpg | ZIP archive | Extension mismatch, LOW (2) |
+| notes.txt | plain text | No known signature, LOW (0) |
+| empty.bin | empty file | "(file is empty)", LOW (0) |
+| dotted.folder\readme | plain text | No extension (the dot is in the folder name), LOW (0) |
