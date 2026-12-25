@@ -14,7 +14,7 @@ Flags traits such as:
 - More than 4 dots, or 2 or more hyphens
 - A raw IP address as the host
 - Suspicious keywords (e.g. `login`, `verify`, `bank`)
-- Suspicious domain patterns (e.g. `.xyz`, `.top`, `xn--`)
+- Suspicious domain patterns (e.g. `.xyz`, `.top`)
 
 ### Injection scanner
 
@@ -51,8 +51,8 @@ Normalization lowercases text, collapses repeated spaces and tabs, and trims bot
 ## Requirements
 
 - Windows
-- Visual Studio 2022 with MASM (install the "Desktop development with C++" workload)
-- [Irvine32 library](https://asmirvine.com), installed to `C:\Irvine`
+- Visual Studio 2022 with MASM
+- Irvine32 library (Compressed Folder Attached), installed to `C:\Irvine`
 
 ## Build and run
 
