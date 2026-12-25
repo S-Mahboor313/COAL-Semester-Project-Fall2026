@@ -91,7 +91,7 @@ For File Spoofing Detection, a set of sample files have been provided in the `sa
 | good.gif | GIF image | Match, LOW (0) |
 | good.bmp | BMP image | Match, LOW (0) |
 | real.pdf | PDF header | Match, LOW (0) |
-| real.docx / real.xlsx | ZIP-based Office  Match, LOW (0)  (no false alarm) |
+| real.docx / real.xlsx | ZIP-based Office | Match, LOW (0)  (no false alarm) |
 | archive.zip | ZIP | Match, LOW (0) |
 | archive.gz | GZIP | Match, LOW (0) |
 | archive.7z | 7-Zip header | Match, LOW (0) |
